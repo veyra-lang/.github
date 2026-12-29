@@ -4,9 +4,11 @@
 
 [**Try the language**](https://veyra-lang.github.io/veyra/lab/) · [Get the compiler](https://github.com/veyra-lang/veyra/releases/latest) · [Open Studio](https://veyra-lang.github.io/engine/studio/start.html) · [Compare performance](https://veyra-lang.github.io/veyra/benchmarks/)
 
-| [![Mimo balancing on a cheese wheel](https://raw.githubusercontent.com/veyra-lang/engine/v0.2.1/web/covers/wheel.jpg)](https://veyra-lang.github.io/engine/wheel/) | [![Canals and tiled roofs in Cala Luma](https://raw.githubusercontent.com/veyra-lang/engine/v0.2.1/web/covers/cala.jpg)](https://veyra-lang.github.io/engine/island/) | [![A flock turning over a sunlit lake](https://raw.githubusercontent.com/veyra-lang/engine/v0.2.1/web/covers/flight.jpg)](https://veyra-lang.github.io/engine/murmuration/?birds=8192) |
-| :--- | :--- | :--- |
-| [**Race Mimo**](https://veyra-lang.github.io/engine/wheel/?map=1) across 40 courses. | [**Build an island**](https://veyra-lang.github.io/engine/island/) and walk its streets. | [**Steer 8,192 birds**](https://veyra-lang.github.io/engine/murmuration/?birds=8192) over the water. |
+| [![Fizz Riot, a first-person pixel arena](https://raw.githubusercontent.com/veyra-lang/labs/ac7a7ca0d9d206a2e3318ddfe4d25bcf438865e9/web/static/assets/arcade.jpg)](https://veyra-lang.github.io/veyra/arcade/?map=4&mode=7&play=1) | [![Mimo balancing on a cheese wheel](https://raw.githubusercontent.com/veyra-lang/engine/v0.2.1/web/covers/wheel.jpg)](https://veyra-lang.github.io/engine/wheel/) |
+| :--- | :--- |
+| [**Play Fizz Riot**](https://veyra-lang.github.io/veyra/arcade/) · [Assault](https://veyra-lang.github.io/veyra/arcade/?map=4&mode=7&play=1) · [Dusk](https://veyra-lang.github.io/veyra/arcade/?map=5&mode=7&play=1) | [**Race Mimo**](https://veyra-lang.github.io/engine/wheel/?map=1) across 40 courses. |
+| [![Canals and tiled roofs in Cala Luma](https://raw.githubusercontent.com/veyra-lang/engine/v0.2.1/web/covers/cala.jpg)](https://veyra-lang.github.io/engine/island/) | [![A flock turning over a sunlit lake](https://raw.githubusercontent.com/veyra-lang/engine/v0.2.1/web/covers/flight.jpg)](https://veyra-lang.github.io/engine/murmuration/?birds=8192) |
+| [**Build an island**](https://veyra-lang.github.io/engine/island/) and walk its streets. | [**Steer 8,192 birds**](https://veyra-lang.github.io/engine/murmuration/?birds=8192) over the water. |
 
 ## Where to start
 
