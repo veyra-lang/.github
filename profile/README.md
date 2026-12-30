@@ -1,50 +1,131 @@
-# Veyra
+<p><a href="https://veyra-lang.github.io/veyra/">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/header-dark.webp">
+<img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/header-light.webp" alt="Veyra. A fast language for games and live simulations. The letters are 131,072 grains moved by one kernel fn." width="100%">
+</picture>
+</a></p>
 
-**A high-performance programming language for games, simulations and data.** Veyra compiles to native code and supports WebAssembly out of the box. Write your rules once and run them on a server, on a desktop or in a browser. A player, a developer and a coding agent can replay the same inputs and see exactly which move changed the outcome.
+**Write a rule once. Run it in a browser, in a native app and on a GPU.** Veyra comes with a compiler written in itself, a 2D and 3D engine and an editor that opens in a browser tab.
 
-[**Try the language**](https://veyra-lang.github.io/veyra/lab/) · [Get the compiler](https://github.com/veyra-lang/veyra/releases/latest) · [Open Studio](https://veyra-lang.github.io/engine/studio/start.html) · [Compare performance](https://veyra-lang.github.io/veyra/benchmarks/)
+[**Try it in the browser**](https://veyra-lang.github.io/veyra/lab/) · [Get the compiler](https://github.com/veyra-lang/veyra/releases/latest) · [Make a game](https://veyra-lang.github.io/engine/studio/start.html) · [Read the guide](https://github.com/veyra-lang/veyra/blob/main/docs/language.md) · [See the benchmarks](https://veyra-lang.github.io/veyra/benchmarks/)
 
-[Open the web gallery](https://veyra-lang.github.io/veyra/#gallery) · [Games](#more-games) · [Graphics, science and learning](#graphics-science-and-learning) · [Editors, data and networking](#editors-data-and-networking) · [Repositories](#where-to-start)
+## One rule, three targets
 
-<table>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/arcade/?map=4&amp;mode=7&amp;play=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/arcade.jpg" alt="Fizz Riot" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/arcade/"><b>Fizz Riot</b></a> · <a href="https://veyra-lang.github.io/veyra/arcade/?campaign=1">Campaign</a> · <a href="https://veyra-lang.github.io/veyra/arcade/?map=4&amp;mode=7&amp;play=1">Assault</a> · <a href="https://veyra-lang.github.io/veyra/arcade/?map=5&amp;mode=7&amp;play=1">Dusk</a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/rover/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@a71164ee45acdfe46ae18d9cb8b9d8852d961978/profile/covers/rover.jpg" alt="Rover Rally" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/rover/"><b>Rover Rally</b></a> · <a href="https://veyra-lang.github.io/veyra/guide/rover.html">Guide</a></td><td width="25%"><a href="https://leonida-drive.io/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/leonida-drive.jpg" alt="Leonida Drive" width="100%"></a><br><a href="https://leonida-drive.io/"><b>Leonida Drive</b></a> · <a href="https://veyra-lang.github.io/veyra/leonida/">Code and measurements</a></td><td width="25%"><a href="https://veyra-lang.github.io/engine/wheel/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/wheel.jpg" alt="Mimo &amp; the Moonwheel" width="100%"></a><br><a href="https://veyra-lang.github.io/engine/wheel/"><b>Mimo &amp; the Moonwheel</b></a></td></tr>
-</table>
+```rust
+field crate[100_000] { y: real, speed: real }
 
-### More games
+pub kernel fn fall(dt: real) {
+    each c in crate {
+        c.speed -= 9.8 * dt
+        c.y += c.speed * dt
+    }
+}
 
-Each cover opens a 50-level campaign. The original modes are available in the game.
+pub fn main() -> real {
+    for step in 0..60 { fall(16ms) }
+    return crate[0].y
+}
+```
 
-<table>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/islands/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/islands.jpg" alt="Skyloam" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/islands/?campaign=1"><b>Skyloam</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/play/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/play.jpg" alt="Skyline Rush" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/play/?campaign=1"><b>Skyline Rush</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/powder/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/powder.jpg" alt="Last Light" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/powder/"><b>Last Light</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/engine/character/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/character.jpg" alt="Kite Post" width="100%"></a><br><a href="https://veyra-lang.github.io/engine/character/?campaign=1"><b>Kite Post</b></a></td></tr>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/chess/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/chess.jpg" alt="Chess" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/chess/?campaign=1"><b>Chess</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/maze/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/maze.jpg" alt="Backstage" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/maze/?campaign=1"><b>Backstage</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/bridge/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/bridge.jpg" alt="Paper Bridge" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/bridge/?campaign=1"><b>Paper Bridge</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/rail/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/rail.jpg" alt="Last Train Home" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/rail/?campaign=1"><b>Last Train Home</b></a></td></tr>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/echo/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/echo.jpg" alt="Second Take" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/echo/?campaign=1"><b>Second Take</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/runes/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/runes.jpg" alt="Runeweaver" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/runes/?campaign=1"><b>Runeweaver</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/deep/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/deep.jpg" alt="Below the Blue" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/deep/?campaign=1"><b>Below the Blue</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/silk/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/silk.jpg" alt="Red Thread" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/silk/?campaign=1"><b>Red Thread</b></a></td></tr>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/glass/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/glass.jpg" alt="Prism Abbey" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/glass/?campaign=1"><b>Prism Abbey</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/frost/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/frost.jpg" alt="Winter Post" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/frost/?campaign=1"><b>Winter Post</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/cards/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/cards.jpg" alt="Borrowed Crown" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/cards/?campaign=1"><b>Borrowed Crown</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/radio/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/radio.jpg" alt="Dead Air" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/radio/?campaign=1"><b>Dead Air</b></a></td></tr>
-</table>
+A `field` keeps each column together in memory. A `kernel fn` updates every row, and the compiler checks that no two rows write to the same cell. Save the program as `crates.vey` and pick a target.
 
-### Graphics, science and learning
+| Command | What you get |
+| --- | --- |
+| `veyra build crates.vey -o crates.wasm` | A WebAssembly module of less than 500 bytes, with SIMD |
+| `veyra build crates.vey --native -o crates` | A native program. Add `--threads 4` to share the rows between cores |
+| `veyra inspect crates.vey` | The WebGPU shader for `fall` and a description of its data |
 
-<table>
-<tr><td width="50%"><a href="https://veyra-lang.github.io/engine/island/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/island.jpg" alt="Cala Luma" width="100%"></a><br><a href="https://veyra-lang.github.io/engine/island/"><b>Cala Luma</b></a></td><td width="50%"><a href="https://veyra-lang.github.io/engine/murmuration/?birds=8192"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/murmuration.jpg" alt="Murmuration" width="100%"></a><br><a href="https://veyra-lang.github.io/engine/murmuration/?birds=8192"><b>Murmuration</b></a></td></tr>
-</table>
+## What you can count on
 
-<table>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/engine/lighting/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/lighting.jpg" alt="The Sun Room" width="100%"></a><br><a href="https://veyra-lang.github.io/engine/lighting/"><b>The Sun Room</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/islet/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/islet.jpg" alt="Headlands" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/islet/"><b>Headlands</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/wind/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/wind.jpg" alt="Wind Works" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/wind/"><b>Wind Works</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/orbit/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/orbit.jpg" alt="Tidal Arms" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/orbit/"><b>Tidal Arms</b></a></td></tr>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/coral/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/coral.jpg" alt="Coral Atlas" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/coral/"><b>Coral Atlas</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/bulb/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/bulb.jpg" alt="The Eighth Fold" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/bulb/"><b>The Eighth Fold</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/parallax/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/parallax.jpg" alt="Depth Studio" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/parallax/"><b>Depth Studio</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/draw/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/draw.jpg" alt="Shape School" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/draw/"><b>Shape School</b></a></td></tr>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/voice/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/voice.jpg" alt="Silent Words" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/voice/"><b>Silent Words</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/verse/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/verse.jpg" alt="Verse Lab" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/verse/"><b>Verse Lab</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/attention/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/attention.jpg" alt="Attention Atlas" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/attention/"><b>Attention Atlas</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/loom/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/loom.jpg" alt="Handloom" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/loom/"><b>Handloom</b></a></td></tr>
-</table>
+- **The same inputs give the same run.** Record a game, change a rule and see the first moment where the two runs differ.
+- **Mistakes stop early.** An angle where a time belongs, a wrong type or two rows that write to one cell are compiler errors with a line and a reason.
+- **Small downloads.** There is no runtime and no garbage collector to ship.
+- **Room for a coding agent.** `veyra focus` hands over one function instead of the whole project. `veyra patch` checks the edit before it is saved.
 
-### Editors, data and networking
+## Make a game
 
-<table>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/engine/studio/start.html"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/studio.jpg" alt="Veyra Studio" width="100%"></a><br><a href="https://veyra-lang.github.io/engine/studio/start.html"><b>Veyra Studio</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/builder/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/builder.jpg" alt="Veyra Build" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/builder/"><b>Veyra Build</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/ledger/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/ledger.jpg" alt="Ledger · Local LLM" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/ledger/"><b>Ledger · Local LLM</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/meet/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/meet.jpg" alt="Veyra Rooms" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/meet/"><b>Veyra Rooms</b></a></td></tr>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/link/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/link.jpg" alt="Wire room" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/link/"><b>Wire room</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/loop/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/loop.jpg" alt="Pocket Circuit" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/loop/"><b>Pocket Circuit</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/rows/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/rows.jpg" alt="Million Rows" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/rows/"><b>Million Rows</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/ink/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/ink.jpg" alt="Ink Engine" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/ink/"><b>Ink Engine</b></a></td></tr>
-<tr><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/routes/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/routes.jpg" alt="Last Mile" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/routes/"><b>Last Mile</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/sound/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/sound.jpg" alt="Deep Frequency" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/sound/"><b>Deep Frequency</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/rpc/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/rpc.jpg" alt="Signal Lab" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/rpc/"><b>Signal Lab</b></a></td><td width="25%"><a href="https://veyra-lang.github.io/veyra/d/stack/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@d90eefb1a9b2209f789c2d308f15baaf490a4665/profile/covers/stack.jpg" alt="Night Stack" width="100%"></a><br><a href="https://veyra-lang.github.io/veyra/d/stack/"><b>Night Stack</b></a></td></tr>
-</table>
+<a href="https://veyra-lang.github.io/engine/studio/start.html"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/editor.webp" alt="Veyra Studio with a small 3D island game, its scene tree, a timeline and the settings of the player" width="100%"></a>
 
-## Where to start
+[**Veyra Studio**](https://veyra-lang.github.io/engine/studio/start.html) runs in a browser tab. Place objects, change a rule, press Play and rewind to any tick. [Follow the first game guide](https://veyra-lang.github.io/engine/guide/) or [let an agent test your level](https://veyra-lang.github.io/engine/guide/agents.html).
 
-- [**Veyra**](https://github.com/veyra-lang/veyra) contains the language, its self-hosting compiler and the native runtime. [Read a first program](https://github.com/veyra-lang/veyra/blob/main/docs/language.md) or [build the compiler from C11](https://github.com/veyra-lang/veyra#try-it).
-- [**Engine**](https://github.com/veyra-lang/engine) contains the 2D and 3D renderer, game editor, replay tools and exporters. [Change a game rule with an agent](https://veyra-lang.github.io/engine/guide/agents.html) or [make your first game in Studio](https://veyra-lang.github.io/engine/guide/).
-- [**Labs**](https://github.com/veyra-lang/labs) contains the playground, integrations, working examples and benchmarks. [Explore the demos](https://veyra-lang.github.io/veyra/#gallery) or [inspect the measurements](https://github.com/veyra-lang/labs/tree/main/bench).
+## Play what is already made
 
-Contributions are welcome in [the language](https://github.com/veyra-lang/veyra/blob/main/CONTRIBUTING.md), [Engine](https://github.com/veyra-lang/engine/blob/main/CONTRIBUTING.md) and [Labs](https://github.com/veyra-lang/labs/blob/main/CONTRIBUTING.md). The source is available under [MITNC-1.0](https://github.com/veyra-lang/veyra/blob/main/LICENSE).
+<a href="https://veyra-lang.github.io/engine/wheel/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/wheel.webp" alt="Mimo &amp; the Moonwheel" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/rover/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rover.webp" alt="Rover Rally" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/arcade/?map=4&amp;mode=7&amp;play=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/arcade.webp" alt="Fizz Riot" width="32%"></a>
+<a href="https://leonida-drive.io/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/leonida-drive.webp" alt="Leonida Drive" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/islands/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/islands.webp" alt="Skyloam" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/powder/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/powder.webp" alt="Last Light" width="32%"></a>
+<a href="https://veyra-lang.github.io/engine/character/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/character.webp" alt="Kite Post" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/play/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/play.webp" alt="Skyline Rush" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/frost/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/frost.webp" alt="Winter Post" width="32%"></a>
+
+Look inside: [how Rover Rally works](https://veyra-lang.github.io/veyra/guide/rover.html) · [Leonida Drive, code and measurements](https://veyra-lang.github.io/veyra/leonida/) · [Fizz Riot campaign](https://veyra-lang.github.io/veyra/arcade/?campaign=1)
+
+<details>
+<summary><b>11 more games</b></summary>
+<br>
+
+<a href="https://veyra-lang.github.io/veyra/d/chess/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/chess.webp" alt="Chess" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/maze/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/maze.webp" alt="Backstage" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/echo/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/echo.webp" alt="Second Take" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/bridge/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/bridge.webp" alt="Paper Bridge" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/rail/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rail.webp" alt="Last Train Home" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/runes/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/runes.webp" alt="Runeweaver" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/deep/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/deep.webp" alt="Below the Blue" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/silk/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/silk.webp" alt="Red Thread" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/glass/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/glass.webp" alt="Prism Abbey" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/cards/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/cards.webp" alt="Borrowed Crown" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/radio/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/radio.webp" alt="Dead Air" width="32%"></a>
+
+</details>
+
+<details>
+<summary><b>14 projects in graphics, science and learning</b></summary>
+<br>
+
+<a href="https://veyra-lang.github.io/engine/island/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/island.webp" alt="Cala Luma" width="32%"></a>
+<a href="https://veyra-lang.github.io/engine/murmuration/?birds=8192"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/murmuration.webp" alt="Murmuration" width="32%"></a>
+<a href="https://veyra-lang.github.io/engine/lighting/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/lighting.webp" alt="The Sun Room" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/islet/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/islet.webp" alt="Headlands" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/wind/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/wind.webp" alt="Wind Works" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/orbit/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/orbit.webp" alt="Tidal Arms" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/coral/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/coral.webp" alt="Coral Atlas" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/bulb/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/bulb.webp" alt="The Eighth Fold" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/parallax/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/parallax.webp" alt="Depth Studio" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/draw/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/draw.webp" alt="Shape School" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/voice/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/voice.webp" alt="Silent Words" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/verse/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/verse.webp" alt="Verse Lab" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/attention/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/attention.webp" alt="Attention Atlas" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/loom/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/loom.webp" alt="Handloom" width="32%"></a>
+
+</details>
+
+<details>
+<summary><b>12 editors, data and network tools</b></summary>
+<br>
+
+<a href="https://veyra-lang.github.io/engine/studio/start.html"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/studio.webp" alt="Veyra Studio" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/builder/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/builder.webp" alt="Veyra Build" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/ledger/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/ledger.webp" alt="Ledger · Local LLM" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/meet/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/meet.webp" alt="Veyra Rooms" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/link/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/link.webp" alt="Wire room" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/loop/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/loop.webp" alt="Pocket Circuit" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/rows/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rows.webp" alt="Million Rows" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/ink/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/ink.webp" alt="Ink Engine" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/routes/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/routes.webp" alt="Last Mile" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/sound/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/sound.webp" alt="Deep Frequency" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/rpc/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rpc.webp" alt="Signal Lab" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/d/stack/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/stack.webp" alt="Night Stack" width="32%"></a>
+
+</details>
+
+## Find your way
+
+| Repository | What is inside | Start with |
+| --- | --- | --- |
+| [**veyra**](https://github.com/veyra-lang/veyra) | The language, its compiler and the native runtime | [Build it and run a program](https://github.com/veyra-lang/veyra#try-it) |
+| [**engine**](https://github.com/veyra-lang/engine) | The 2D and 3D engine, Studio, replays and exports | [Change a rule in a game](https://veyra-lang.github.io/engine/guide/) |
+| [**labs**](https://github.com/veyra-lang/labs) | The playground, the demos, integrations and benchmarks | [Repeat the measurements](https://github.com/veyra-lang/labs/tree/main/bench) |
+
+Veyra is a preview. It has no heap yet and few libraries, and the syntax can still change. Bug reports and pull requests are welcome in [veyra](https://github.com/veyra-lang/veyra/blob/main/CONTRIBUTING.md), [engine](https://github.com/veyra-lang/engine/blob/main/CONTRIBUTING.md) and [labs](https://github.com/veyra-lang/labs/blob/main/CONTRIBUTING.md). The source is available under [MITNC-1.0](https://github.com/veyra-lang/veyra/blob/main/LICENSE).
