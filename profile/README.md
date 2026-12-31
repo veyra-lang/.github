@@ -50,33 +50,33 @@ A `field` keeps each column together in memory. A `kernel fn` updates every row,
 
 ## Play what is already made
 
-<a href="https://veyra-lang.github.io/engine/wheel/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/wheel.webp" alt="Mimo &amp; the Moonwheel" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/rover/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rover.webp" alt="Rover Rally" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/arcade/?map=4&amp;mode=7&amp;play=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/arcade.webp" alt="Fizz Riot" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/mimo/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/wheel.webp" alt="Mimo &amp; the Moonwheel" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/rover-rally/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rover.webp" alt="Rover Rally" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/fizz-riot/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/arcade.webp" alt="Fizz Riot" width="32%"></a>
 <a href="https://leonida-drive.io/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/leonida-drive.webp" alt="Leonida Drive" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/islands/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/islands.webp" alt="Skyloam" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/powder/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/powder.webp" alt="Last Light" width="32%"></a>
-<a href="https://veyra-lang.github.io/engine/character/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/character.webp" alt="Kite Post" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/play/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/play.webp" alt="Skyline Rush" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/frost/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/frost.webp" alt="Winter Post" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/skyloam/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/islands.webp" alt="Skyloam" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/last-light/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/powder.webp" alt="Last Light" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/kite-post/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/character.webp" alt="Kite Post" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/skyline-rush/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/play.webp" alt="Skyline Rush" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/winter-post/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/frost.webp" alt="Winter Post" width="32%"></a>
 
-Look inside: [how Rover Rally works](https://veyra-lang.github.io/veyra/guide/rover.html) · [Leonida Drive, code and measurements](https://veyra-lang.github.io/veyra/leonida/) · [Fizz Riot campaign](https://veyra-lang.github.io/veyra/arcade/?campaign=1)
+Look inside: [how Rover Rally works](https://veyra-lang.github.io/veyra/guide/rover.html) · [Leonida Drive, code and measurements](https://veyra-lang.github.io/veyra/leonida/) · [Fizz Riot campaign](https://veyra-lang.github.io/veyra/games/fizz-riot/?campaign=1)
 
 <details>
 <summary><b>11 more games</b></summary>
 <br>
 
-<a href="https://veyra-lang.github.io/veyra/d/chess/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/chess.webp" alt="Chess" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/maze/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/maze.webp" alt="Backstage" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/echo/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/echo.webp" alt="Second Take" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/bridge/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/bridge.webp" alt="Paper Bridge" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/rail/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rail.webp" alt="Last Train Home" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/runes/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/runes.webp" alt="Runeweaver" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/deep/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/deep.webp" alt="Below the Blue" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/silk/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/silk.webp" alt="Red Thread" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/glass/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/glass.webp" alt="Prism Abbey" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/cards/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/cards.webp" alt="Borrowed Crown" width="32%"></a>
-<a href="https://veyra-lang.github.io/veyra/d/radio/?campaign=1"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/radio.webp" alt="Dead Air" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/chess/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/chess.webp" alt="Chess" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/backstage/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/maze.webp" alt="Backstage" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/second-take/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/echo.webp" alt="Second Take" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/paper-bridge/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/bridge.webp" alt="Paper Bridge" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/last-train-home/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/rail.webp" alt="Last Train Home" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/runeweaver/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/runes.webp" alt="Runeweaver" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/below-the-blue/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/deep.webp" alt="Below the Blue" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/red-thread/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/silk.webp" alt="Red Thread" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/prism-abbey/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/glass.webp" alt="Prism Abbey" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/borrowed-crown/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/cards.webp" alt="Borrowed Crown" width="32%"></a>
+<a href="https://veyra-lang.github.io/veyra/games/dead-air/"><img src="https://cdn.jsdelivr.net/gh/veyra-lang/.github@7a4bb1090646ec7087e6bcd2b9ffcb3fb7d517ce/profile/art/radio.webp" alt="Dead Air" width="32%"></a>
 
 </details>
 
